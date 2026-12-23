@@ -1,0 +1,4 @@
+# Files the scripts or the programs leave behind; nothing here is part of the project
+__pycache__/
+*.bak
+test.gcode
