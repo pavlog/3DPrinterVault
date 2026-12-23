@@ -27,7 +27,7 @@ before printing.
 | STL files | `openscad/stl/*.stl`; for the slicer `solidcraft/3mf/*.3mf` are smaller |
 | A STEP file | `solidcraft/step/*.step` per part, `solidcraft/assembly.step` for the whole machine |
 | The G-code | `gcode/bldc_wiring.py` writes it; see "Winding G-code" |
-| The firmware | Marlin on a RAMPS board; see "Electronics and firmware" |
+| The firmware | My 2020 Marlin configuration for a RAMPS board (very old by now); see "Electronics and firmware" |
 | A list of materials | [`BOM.md`](BOM.md): printed parts, motors, rods, screws |
 | Build instructions | There are none beyond the video and the [project log on Hackaday](https://hackaday.io/project/171256-hi-torque-3d-printed-cheap-robot-actuator/log/179806-stator-wiring-machine). The assembly model shows where every part goes |
 
@@ -64,15 +64,15 @@ checked against the machine for this repository.
 
 - Controller: RAMPS 1.6 with Marlin, driven from Repetier-Host with the
   G-code that `gcode/bldc_wiring.py` writes.
-- My Marlin fork has a branch
-  [`2.0.x-BLDC`](https://github.com/pavlog/Marlin/tree/2.0.x-BLDC) with one
-  commit from June 2020 on top of Marlin 2.0.5.3. It changes the configuration
+- The firmware is the branch
+  [`2.0.x-BLDC`](https://github.com/pavlog/Marlin/tree/2.0.x-BLDC) of my Marlin
+  fork. **It is very old**: one commit from June 2020 on top of Marlin
+  2.0.5.3, not updated since. It changes the configuration
   only: steps per unit `{ 400, 80, 1600, 200 }` for X, Y, Z, E, a dummy
   temperature sensor, `EXTRUDE_MINTEMP 0` so that E moves without a hot end,
   and `Z_MAX_POS 30`. These values fit this machine: 400 steps per mm is a
   200-step motor on an M3x0.5 screw, and 200 steps per E unit is one unit per
-  revolution, which is what the G-code expects. Whether this is exactly the
-  firmware of the video is not confirmed.
+  revolution, which is what the G-code expects.
 
 ## What is in this folder
 
