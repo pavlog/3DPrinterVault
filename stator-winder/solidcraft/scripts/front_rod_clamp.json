@@ -1,0 +1,217 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottomRodsDist",
+    "expression": "35 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nema17_holes",
+    "expression": "31 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clamp_len",
+    "expression": "12 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clamp_d",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3",
+    "expression": "3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mount_pocket",
+    "expression": "42.3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slit_w",
+    "expression": "0.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "relief_w",
+    "expression": "4 mm"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "clamp_len",
+    "width": "8",
+    "height": "8",
+    "corner": [
+     "-clamp_len",
+     "-(bottomRodsDist - 5)",
+     "-3"
+    ],
+    "name": "Block",
+    "operation": "new",
+    "body_name": "front_rod_clamp"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "clamp_d",
+    "height": "clamp_len",
+    "base": [
+     "-clamp_len",
+     "-(bottomRodsDist - 5)",
+     "0"
+    ],
+    "axis": "X",
+    "name": "Rod boss",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "30",
+    "base": [
+     "-mount_pocket/2 + nema17_holes/2",
+     "-(bottomRodsDist + 5) + 8.8 + 42.5/2 - nema17_holes/2",
+     "-24.5"
+    ],
+    "axis": "Z",
+    "name": "Motor screw hole",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3.17 + 0.3",
+    "height": "30",
+    "base": [
+     "-20",
+     "-(bottomRodsDist - 5)",
+     "0"
+    ],
+    "axis": "X",
+    "name": "Rod hole",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-20",
+    "name": "Slit sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "-(bottomRodsDist - 5)",
+     "0"
+    ],
+    "p1": [
+     "-(bottomRodsDist - 15)",
+     "0"
+    ],
+    "width": "slit_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "30",
+    "direction": "positive",
+    "name": "Slit",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-20",
+    "name": "Relief sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "-bottomRodsDist",
+     "-5"
+    ],
+    "p1": [
+     "-(bottomRodsDist - 15)",
+     "-5"
+    ],
+    "width": "relief_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "30",
+    "direction": "positive",
+    "name": "Relief",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "front_rod_clamp"
+    ],
+    "color": "#d0342c"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "front_rod_clamp",
+     "description": "Front rod clamp"
+    }
+   }
+  }
+ ]
+}

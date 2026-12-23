@@ -1,0 +1,336 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_d",
+    "expression": "3.175 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nema17_w",
+    "expression": "42 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nema17_holes",
+    "expression": "31 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "carriage_x0",
+    "expression": "11 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_motor_x",
+    "expression": "carriage_x0 + nema17_w/2"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_rod_dx",
+    "expression": "nema17_w/2 - 5"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tower_z0",
+    "expression": "9 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "post_w",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bridge_w",
+    "expression": "7 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_tap",
+    "expression": "3.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "holder_h",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slit_w",
+    "expression": "0.75 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_fit",
+    "expression": "rod_d + 0.3"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "tower_z0",
+    "name": "Bridge sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "z_motor_x - z_rod_dx",
+     "nema17_holes/2 + 1.5"
+    ],
+    "p1": [
+     "z_motor_x + z_rod_dx",
+     "nema17_holes/2 + 1.5"
+    ],
+    "width": "bridge_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "holder_h",
+    "direction": "positive",
+    "name": "Bridge",
+    "operation": "new",
+    "body_name": "z_rod_holder_bottom"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "tower_z0",
+    "name": "Left post sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "z_motor_x - z_rod_dx",
+     "0"
+    ],
+    "p1": [
+     "z_motor_x - z_rod_dx",
+     "nema17_holes/2"
+    ],
+    "width": "post_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "holder_h",
+    "direction": "positive",
+    "name": "Left post",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "tower_z0",
+    "name": "Right post sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "z_motor_x + z_rod_dx",
+     "0"
+    ],
+    "p1": [
+     "z_motor_x + z_rod_dx",
+     "nema17_holes/2"
+    ],
+    "width": "post_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "holder_h",
+    "direction": "positive",
+    "name": "Right post",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_fit",
+    "height": "holder_h + 2",
+    "base": [
+     "z_motor_x - z_rod_dx",
+     "0",
+     "tower_z0 - 1"
+    ],
+    "axis": "Z",
+    "name": "Rod hole left",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_fit",
+    "height": "holder_h + 2",
+    "base": [
+     "z_motor_x + z_rod_dx",
+     "0",
+     "tower_z0 - 1"
+    ],
+    "axis": "Z",
+    "name": "Rod hole right",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_tap",
+    "height": "holder_h + 2",
+    "base": [
+     "z_motor_x - z_rod_dx",
+     "nema17_holes/2",
+     "tower_z0 - 1"
+    ],
+    "axis": "Z",
+    "name": "Screw hole left",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_tap",
+    "height": "holder_h + 2",
+    "base": [
+     "z_motor_x + z_rod_dx",
+     "nema17_holes/2",
+     "tower_z0 - 1"
+    ],
+    "axis": "Z",
+    "name": "Screw hole right",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_fit",
+    "height": "50",
+    "base": [
+     "z_motor_x - nema17_w/2",
+     "4",
+     "tower_z0 + holder_h/2"
+    ],
+    "axis": "X",
+    "name": "Cross hole",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "slit_w",
+    "width": "8",
+    "height": "holder_h + 2",
+    "corner": [
+     "z_motor_x - nema17_w/2 + 4.65",
+     "0",
+     "tower_z0 - 1"
+    ],
+    "name": "Clamp slit left",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "slit_w",
+    "width": "8",
+    "height": "holder_h + 2",
+    "corner": [
+     "z_motor_x + nema17_w/2 - 5.35",
+     "0",
+     "tower_z0 - 1"
+    ],
+    "name": "Clamp slit right",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "z_rod_holder_bottom"
+    ],
+    "color": "#f2c53d"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "z_rod_holder_bottom",
+     "description": "Z rod holder, bottom"
+    }
+   }
+  }
+ ]
+}

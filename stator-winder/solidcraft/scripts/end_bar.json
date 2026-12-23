@@ -1,0 +1,134 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottom",
+    "expression": "40 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottomRodsDist",
+    "expression": "35 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "end_x",
+    "expression": "-50 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bar_w",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bar_t",
+    "expression": "4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3",
+    "expression": "3 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Bar sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "end_x",
+     "-bottomRodsDist"
+    ],
+    "p1": [
+     "end_x",
+     "bottomRodsDist"
+    ],
+    "width": "bar_w"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "end_x",
+     "-bottomRodsDist"
+    ],
+    "diameter": "m3"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "end_x",
+     "bottomRodsDist"
+    ],
+    "diameter": "m3"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "end_x",
+     "0"
+    ],
+    "diameter": "m3"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "bar_t",
+    "direction": "positive",
+    "name": "Bar",
+    "operation": "new",
+    "body_name": "end_bar"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "end_bar"
+    ],
+    "color": "#f2c53d"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "end_bar",
+     "description": "End bar"
+    }
+   }
+  }
+ ]
+}

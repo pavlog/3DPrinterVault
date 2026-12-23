@@ -1,0 +1,1424 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottom",
+    "expression": "40 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottomRodsDist",
+    "expression": "35 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stand_x",
+    "expression": "0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "back_x",
+    "expression": "92 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_t",
+    "expression": "5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_w",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_w",
+    "expression": "5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mid_rib_w",
+    "expression": "7 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3",
+    "expression": "3 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Rail right sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "stand_x - 45",
+     "-bottomRodsDist"
+    ],
+    "p1": [
+     "back_x + 28",
+     "-bottomRodsDist"
+    ],
+    "width": "rail_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "Rail right",
+    "operation": "new",
+    "body_name": "base_plate"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "End rib sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "stand_x - 47.5",
+     "-bottomRodsDist"
+    ],
+    "p1": [
+     "stand_x - 47.5",
+     "bottomRodsDist"
+    ],
+    "width": "rib_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "End rib",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Rib 1 sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "stand_x - 35",
+     "-bottomRodsDist"
+    ],
+    "p1": [
+     "stand_x - 35",
+     "bottomRodsDist"
+    ],
+    "width": "rib_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "Rib 1",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Rib 2 sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "stand_x - 10",
+     "-bottomRodsDist"
+    ],
+    "p1": [
+     "stand_x - 10",
+     "bottomRodsDist"
+    ],
+    "width": "rib_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "Rib 2",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Front pad sketch"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "stand_x + 5",
+     "-bottomRodsDist"
+    ],
+    "start": [
+     0.0,
+     -35.0
+    ],
+    "end": [
+     5.0,
+     -40.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "stand_x + 10",
+     "-bottomRodsDist"
+    ],
+    "start": [
+     10.0,
+     -40.0
+    ],
+    "end": [
+     15.0,
+     -35.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "stand_x + 10",
+     "bottomRodsDist"
+    ],
+    "start": [
+     15.0,
+     35.0
+    ],
+    "end": [
+     10.0,
+     40.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "stand_x + 5",
+     "bottomRodsDist"
+    ],
+    "start": [
+     5.0,
+     40.0
+    ],
+    "end": [
+     0.0,
+     35.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.0,
+      -40.0
+     ],
+     [
+      10.0,
+      -40.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      15.0,
+      -35.0
+     ],
+     [
+      15.0,
+      35.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      10.0,
+      40.0
+     ],
+     [
+      5.0,
+      40.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0.0,
+      35.0
+     ],
+     [
+      0.0,
+      -35.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a4"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l4",
+    "b": "a4"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l4",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a1"
+    ],
+    "type": "radius",
+    "value": "rail_w/2"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a2"
+    ],
+    "type": "radius",
+    "value": "rail_w/2"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a3"
+    ],
+    "type": "radius",
+    "value": "rail_w/2"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a4"
+    ],
+    "type": "radius",
+    "value": "rail_w/2"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "Front pad",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Rib 3 sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "stand_x + 43.5",
+     "-bottomRodsDist"
+    ],
+    "p1": [
+     "stand_x + 43.5",
+     "bottomRodsDist"
+    ],
+    "width": "mid_rib_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "Rib 3",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Back pad sketch"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "back_x - 10",
+     "-bottomRodsDist"
+    ],
+    "start": [
+     77.0,
+     -35.0
+    ],
+    "end": [
+     82.0,
+     -40.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "back_x - 5",
+     "-bottomRodsDist"
+    ],
+    "start": [
+     87.0,
+     -40.0
+    ],
+    "end": [
+     92.0,
+     -35.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "back_x - 5",
+     "bottomRodsDist"
+    ],
+    "start": [
+     92.0,
+     35.0
+    ],
+    "end": [
+     87.0,
+     40.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "back_x - 10",
+     "bottomRodsDist"
+    ],
+    "start": [
+     82.0,
+     40.0
+    ],
+    "end": [
+     77.0,
+     35.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      82.0,
+      -40.0
+     ],
+     [
+      87.0,
+      -40.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      92.0,
+      -35.0
+     ],
+     [
+      92.0,
+      35.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      87.0,
+      40.0
+     ],
+     [
+      82.0,
+      40.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      77.0,
+      35.0
+     ],
+     [
+      77.0,
+      -35.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a4"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l4",
+    "b": "a4"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l4",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a1"
+    ],
+    "type": "radius",
+    "value": "rail_w/2"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a2"
+    ],
+    "type": "radius",
+    "value": "rail_w/2"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a3"
+    ],
+    "type": "radius",
+    "value": "rail_w/2"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a4"
+    ],
+    "type": "radius",
+    "value": "rail_w/2"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "Back pad",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Rib 4 sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "back_x + 13",
+     "-bottomRodsDist"
+    ],
+    "p1": [
+     "back_x + 13",
+     "bottomRodsDist"
+    ],
+    "width": "rib_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "Rib 4",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "End rib back sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "back_x + 30",
+     "-bottomRodsDist"
+    ],
+    "p1": [
+     "back_x + 30",
+     "bottomRodsDist"
+    ],
+    "width": "rail_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "End rib back",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Rail left sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "stand_x - 45",
+     "bottomRodsDist"
+    ],
+    "p1": [
+     "back_x + 28",
+     "bottomRodsDist"
+    ],
+    "width": "rail_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "Rail left",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Diagonal A sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "stand_x",
+     "bottomRodsDist"
+    ],
+    "p1": [
+     "back_x - 5",
+     "-bottomRodsDist"
+    ],
+    "width": "rail_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "Diagonal A",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Diagonal B sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "stand_x",
+     "-bottomRodsDist"
+    ],
+    "p1": [
+     "back_x - 5",
+     "bottomRodsDist"
+    ],
+    "width": "rail_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "Diagonal B",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Centre bar sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "stand_x + 5",
+     "0"
+    ],
+    "p1": [
+     "back_x - 10",
+     "0"
+    ],
+    "width": "rail_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "Centre bar",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(bottom + 10)",
+    "name": "Centre rib sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "stand_x - 45",
+     "0"
+    ],
+    "p1": [
+     "back_x + 28",
+     "0"
+    ],
+    "width": "rib_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "direction": "positive",
+    "name": "Centre rib",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "stand_x + 10",
+     "0",
+     "-(bottom + 10) - 1"
+    ],
+    "axis": "Z",
+    "name": "Hole 1",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3",
+    "height": "1.6",
+    "base": [
+     "stand_x + 10",
+     "0",
+     "-(bottom + 10) - 0.1"
+    ],
+    "axis": "Z",
+    "name": "Countersink 1",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "stand_x + 10",
+     "bottomRodsDist - 6",
+     "-(bottom + 10) - 1"
+    ],
+    "axis": "Z",
+    "name": "Hole 2",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3",
+    "height": "1.6",
+    "base": [
+     "stand_x + 10",
+     "bottomRodsDist - 6",
+     "-(bottom + 10) - 0.1"
+    ],
+    "axis": "Z",
+    "name": "Countersink 2",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "stand_x + 10",
+     "bottomRodsDist - 16",
+     "-(bottom + 10) - 1"
+    ],
+    "axis": "Z",
+    "name": "Hole 3",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3",
+    "height": "1.6",
+    "base": [
+     "stand_x + 10",
+     "bottomRodsDist - 16",
+     "-(bottom + 10) - 0.1"
+    ],
+    "axis": "Z",
+    "name": "Countersink 3",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "stand_x + 10",
+     "-(bottomRodsDist - 6)",
+     "-(bottom + 10) - 1"
+    ],
+    "axis": "Z",
+    "name": "Hole 4",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3",
+    "height": "1.6",
+    "base": [
+     "stand_x + 10",
+     "-(bottomRodsDist - 6)",
+     "-(bottom + 10) - 0.1"
+    ],
+    "axis": "Z",
+    "name": "Countersink 4",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "stand_x + 10",
+     "-(bottomRodsDist - 16)",
+     "-(bottom + 10) - 1"
+    ],
+    "axis": "Z",
+    "name": "Hole 5",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3",
+    "height": "1.6",
+    "base": [
+     "stand_x + 10",
+     "-(bottomRodsDist - 16)",
+     "-(bottom + 10) - 0.1"
+    ],
+    "axis": "Z",
+    "name": "Countersink 5",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "stand_x + 43.5",
+     "-bottomRodsDist",
+     "-(bottom + 10) - 1"
+    ],
+    "axis": "Z",
+    "name": "Hole 6",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3",
+    "height": "1.6",
+    "base": [
+     "stand_x + 43.5",
+     "-bottomRodsDist",
+     "-(bottom + 10) - 0.1"
+    ],
+    "axis": "Z",
+    "name": "Countersink 6",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "stand_x + 43.5",
+     "bottomRodsDist",
+     "-(bottom + 10) - 1"
+    ],
+    "axis": "Z",
+    "name": "Hole 7",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3",
+    "height": "1.6",
+    "base": [
+     "stand_x + 43.5",
+     "bottomRodsDist",
+     "-(bottom + 10) - 0.1"
+    ],
+    "axis": "Z",
+    "name": "Countersink 7",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "back_x - 10",
+     "0",
+     "-(bottom + 10) - 1"
+    ],
+    "axis": "Z",
+    "name": "Hole 8",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3",
+    "height": "1.6",
+    "base": [
+     "back_x - 10",
+     "0",
+     "-(bottom + 10) - 0.1"
+    ],
+    "axis": "Z",
+    "name": "Countersink 8",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "back_x - 10",
+     "bottomRodsDist - 6",
+     "-(bottom + 10) - 1"
+    ],
+    "axis": "Z",
+    "name": "Hole 9",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3",
+    "height": "1.6",
+    "base": [
+     "back_x - 10",
+     "bottomRodsDist - 6",
+     "-(bottom + 10) - 0.1"
+    ],
+    "axis": "Z",
+    "name": "Countersink 9",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "back_x - 10",
+     "bottomRodsDist - 16",
+     "-(bottom + 10) - 1"
+    ],
+    "axis": "Z",
+    "name": "Hole 10",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3",
+    "height": "1.6",
+    "base": [
+     "back_x - 10",
+     "bottomRodsDist - 16",
+     "-(bottom + 10) - 0.1"
+    ],
+    "axis": "Z",
+    "name": "Countersink 10",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "back_x - 10",
+     "-(bottomRodsDist - 6)",
+     "-(bottom + 10) - 1"
+    ],
+    "axis": "Z",
+    "name": "Hole 11",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3",
+    "height": "1.6",
+    "base": [
+     "back_x - 10",
+     "-(bottomRodsDist - 6)",
+     "-(bottom + 10) - 0.1"
+    ],
+    "axis": "Z",
+    "name": "Countersink 11",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "back_x - 10",
+     "-(bottomRodsDist - 16)",
+     "-(bottom + 10) - 1"
+    ],
+    "axis": "Z",
+    "name": "Hole 12",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3",
+    "height": "1.6",
+    "base": [
+     "back_x - 10",
+     "-(bottomRodsDist - 16)",
+     "-(bottom + 10) - 0.1"
+    ],
+    "axis": "Z",
+    "name": "Countersink 12",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "base_plate"
+    ],
+    "color": "#f2c53d"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "base_plate",
+     "description": "Base plate"
+    }
+   }
+  }
+ ]
+}

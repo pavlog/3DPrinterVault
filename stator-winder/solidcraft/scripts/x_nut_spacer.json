@@ -1,0 +1,142 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottomRodsDist",
+    "expression": "35 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nema17_w",
+    "expression": "42 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "carriage_x0",
+    "expression": "11 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_motor_x",
+    "expression": "carriage_x0 + nema17_w/2"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "spacer_d",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "spacer_len",
+    "expression": "8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "spacer_h",
+    "expression": "17.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "spacer_z0",
+    "expression": "-22.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_inset",
+    "expression": "9 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_hole",
+    "expression": "3.3 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "spacer_z0",
+    "name": "Spacer sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "z_motor_x - spacer_len",
+     "-(bottomRodsDist - screw_inset)"
+    ],
+    "p1": [
+     "z_motor_x",
+     "-(bottomRodsDist - screw_inset)"
+    ],
+    "width": "spacer_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "z_motor_x",
+     "-(bottomRodsDist - screw_inset)"
+    ],
+    "diameter": "m3_hole"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "spacer_h",
+    "direction": "positive",
+    "name": "Spacer",
+    "operation": "new",
+    "body_name": "x_nut_spacer"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "x_nut_spacer"
+    ],
+    "color": "#f2c53d"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "x_nut_spacer",
+     "description": "X nut spacer"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1046 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_d",
+    "expression": "3.175 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nema17_w",
+    "expression": "42 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "carriage_x0",
+    "expression": "11 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_motor_x",
+    "expression": "carriage_x0 + nema17_w/2"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_rod_dx",
+    "expression": "nema17_w/2 - 5"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_z0",
+    "expression": "29 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_h",
+    "expression": "15 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_ac",
+    "expression": "6.28 + 0.5"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_tap",
+    "expression": "3.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slit_w",
+    "expression": "0.5 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "zc_z0",
+    "name": "Left bush sketch"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x - z_rod_dx",
+     "0"
+    ],
+    "start": [
+     16.0,
+     4.499999999999999
+    ],
+    "end": [
+     16.0,
+     -4.499999999999999
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x - z_rod_dx + 6",
+     "-3"
+    ],
+    "start": [
+     22.0,
+     -4.5
+    ],
+    "end": [
+     23.5,
+     -3.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x - z_rod_dx + 6",
+     "3"
+    ],
+    "start": [
+     23.5,
+     3.0
+    ],
+    "end": [
+     22.0,
+     4.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      16.0,
+      -4.499999999999999
+     ],
+     [
+      22.0,
+      -4.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      23.5,
+      -3.0
+     ],
+     [
+      23.5,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      22.0,
+      4.5
+     ],
+     [
+      16.0,
+      4.499999999999999
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a1"
+    ],
+    "type": "radius",
+    "value": "4.5"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a2"
+    ],
+    "type": "radius",
+    "value": "1.5"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a3"
+    ],
+    "type": "radius",
+    "value": "1.5"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "zc_h",
+    "direction": "positive",
+    "name": "Left bush",
+    "operation": "new",
+    "body_name": "z_carriage"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "zc_z0",
+    "name": "Web sketch"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x - z_rod_dx",
+     "0"
+    ],
+    "start": [
+     13.512530369043564,
+     1.1127083333333334
+    ],
+    "end": [
+     16.0,
+     -2.725
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x + z_rod_dx",
+     "0"
+    ],
+    "start": [
+     48.0,
+     -2.725
+    ],
+    "end": [
+     50.48746963095644,
+     1.1127083333333334
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x + z_rod_dx",
+     "3"
+    ],
+    "start": [
+     49.36924933814116,
+     3.6125
+    ],
+    "end": [
+     48.0,
+     4.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x - z_rod_dx",
+     "3"
+    ],
+    "start": [
+     16.0,
+     4.5
+    ],
+    "end": [
+     14.630750661858842,
+     3.6125
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      16.0,
+      -2.725
+     ],
+     [
+      48.0,
+      -2.725
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      50.48746963095644,
+      1.1127083333333334
+     ],
+     [
+      49.36924933814116,
+      3.6125
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      48.0,
+      4.5
+     ],
+     [
+      16.0,
+      4.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      14.630750661858842,
+      3.6125
+     ],
+     [
+      13.512530369043564,
+      1.1127083333333334
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a4"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l4",
+    "b": "a4"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l4",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a1"
+    ],
+    "type": "radius",
+    "value": "2.725"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a2"
+    ],
+    "type": "radius",
+    "value": "2.725"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a3"
+    ],
+    "type": "radius",
+    "value": "1.5"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a4"
+    ],
+    "type": "radius",
+    "value": "1.5"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "zc_h",
+    "direction": "positive",
+    "name": "Web",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "zc_z0",
+    "name": "Right bush sketch"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x + z_rod_dx - 6",
+     "-3"
+    ],
+    "start": [
+     40.5,
+     -3.0
+    ],
+    "end": [
+     42.0,
+     -4.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x + z_rod_dx",
+     "0"
+    ],
+    "start": [
+     48.0,
+     -4.499999999999999
+    ],
+    "end": [
+     48.0,
+     4.499999999999999
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x + z_rod_dx - 6",
+     "3"
+    ],
+    "start": [
+     42.0,
+     4.5
+    ],
+    "end": [
+     40.5,
+     3.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      42.0,
+      -4.5
+     ],
+     [
+      48.0,
+      -4.499999999999999
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      48.0,
+      4.499999999999999
+     ],
+     [
+      42.0,
+      4.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      40.5,
+      3.0
+     ],
+     [
+      40.5,
+      -3.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a1"
+    ],
+    "type": "radius",
+    "value": "1.5"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a2"
+    ],
+    "type": "radius",
+    "value": "4.5"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a3"
+    ],
+    "type": "radius",
+    "value": "1.5"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "zc_h",
+    "direction": "positive",
+    "name": "Right bush",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_d + 0.3",
+    "height": "zc_h + 2",
+    "base": [
+     "z_motor_x - z_rod_dx",
+     "0",
+     "zc_z0 - 1"
+    ],
+    "axis": "Z",
+    "name": "Rod hole left",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_d + 0.3",
+    "height": "zc_h + 2",
+    "base": [
+     "z_motor_x + z_rod_dx",
+     "0",
+     "zc_z0 - 1"
+    ],
+    "axis": "Z",
+    "name": "Rod hole right",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "zc_z0 - 1",
+    "name": "Slit left sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "z_motor_x - z_rod_dx",
+     "-1.2"
+    ],
+    "p1": [
+     "z_motor_x - z_rod_dx + 7",
+     "-1.2"
+    ],
+    "width": "slit_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "zc_h + 2",
+    "direction": "positive",
+    "name": "Slit left",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "zc_z0 - 1",
+    "name": "Slit left end sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "z_motor_x - z_rod_dx + 7",
+     "-1.2"
+    ],
+    "p1": [
+     "z_motor_x - z_rod_dx + 8",
+     "-3.2"
+    ],
+    "width": "slit_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "zc_h + 2",
+    "direction": "positive",
+    "name": "Slit left end",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "zc_z0 - 1",
+    "name": "Slit right sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "z_motor_x + z_rod_dx",
+     "-1.2"
+    ],
+    "p1": [
+     "z_motor_x + z_rod_dx - 7",
+     "-1.2"
+    ],
+    "width": "slit_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "zc_h + 2",
+    "direction": "positive",
+    "name": "Slit right",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "zc_z0 - 1",
+    "name": "Slit right end sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "z_motor_x + z_rod_dx - 7",
+     "-1.2"
+    ],
+    "p1": [
+     "z_motor_x + z_rod_dx - 8",
+     "-3.2"
+    ],
+    "width": "slit_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "zc_h + 2",
+    "direction": "positive",
+    "name": "Slit right end",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "zc_z0 + 5",
+    "name": "Nut pocket sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "z_motor_x + nut_ac/2",
+      "0"
+     ],
+     [
+      "z_motor_x + nut_ac/4",
+      "nut_ac/2*0.8660254037844386"
+     ],
+     [
+      "z_motor_x - nut_ac/4",
+      "nut_ac/2*0.8660254037844386"
+     ],
+     [
+      "z_motor_x - nut_ac/2",
+      "0"
+     ],
+     [
+      "z_motor_x - nut_ac/4",
+      "-nut_ac/2*0.8660254037844386"
+     ],
+     [
+      "z_motor_x + nut_ac/4",
+      "-nut_ac/2*0.8660254037844386"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "20",
+    "direction": "positive",
+    "name": "Nut pocket",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_tap",
+    "height": "50",
+    "base": [
+     "z_motor_x",
+     "0",
+     "zc_z0 - 1"
+    ],
+    "axis": "Z",
+    "name": "Lead screw hole",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_tap",
+    "height": "20",
+    "base": [
+     "z_motor_x - 5",
+     "-15",
+     "zc_z0 + zc_h/2"
+    ],
+    "axis": "Y",
+    "name": "Head screw hole 1",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_tap",
+    "height": "20",
+    "base": [
+     "z_motor_x + 5",
+     "-15",
+     "zc_z0 + zc_h/2"
+    ],
+    "axis": "Y",
+    "name": "Head screw hole 2",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_tap",
+    "height": "20",
+    "base": [
+     "z_motor_x - 11.5",
+     "-15",
+     "zc_z0 + zc_h/2"
+    ],
+    "axis": "Y",
+    "name": "Head screw hole 3",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_tap",
+    "height": "20",
+    "base": [
+     "z_motor_x + 11.5",
+     "-15",
+     "zc_z0 + zc_h/2"
+    ],
+    "axis": "Y",
+    "name": "Head screw hole 4",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "z_carriage"
+    ],
+    "color": "#f2c53d"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "z_carriage",
+     "description": "Z carriage"
+    }
+   }
+  }
+ ]
+}

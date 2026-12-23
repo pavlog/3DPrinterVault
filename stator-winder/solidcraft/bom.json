@@ -1,0 +1,500 @@
+{
+  "rows": [
+    {
+      "bom_type": "normal",
+      "components": [
+        22
+      ],
+      "count": 1,
+      "definition": "back_rod_clamp",
+      "description": "Back rod clamp",
+      "finish": "",
+      "item": 1,
+      "material": "Default",
+      "part_number": "back_rod_clamp",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        7
+      ],
+      "count": 1,
+      "definition": "back_stand",
+      "description": "Back stand",
+      "finish": "",
+      "item": 2,
+      "material": "Default",
+      "part_number": "back_stand",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        13
+      ],
+      "count": 1,
+      "definition": "back_stand_bracket",
+      "description": "Back stand bracket",
+      "finish": "",
+      "item": 3,
+      "material": "Default",
+      "part_number": "back_stand_bracket",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        1
+      ],
+      "count": 1,
+      "definition": "base_plate",
+      "description": "Base plate",
+      "finish": "",
+      "item": 4,
+      "material": "Default",
+      "part_number": "base_plate",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        67
+      ],
+      "count": 1,
+      "definition": "cone_bushing",
+      "description": "Cone bushing",
+      "finish": "",
+      "item": 5,
+      "material": "Default",
+      "part_number": "cone_bushing",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        28
+      ],
+      "count": 1,
+      "definition": "end_bar",
+      "description": "End bar",
+      "finish": "",
+      "item": 6,
+      "material": "Default",
+      "part_number": "end_bar",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        25
+      ],
+      "count": 1,
+      "definition": "end_plate",
+      "description": "End plate",
+      "finish": "",
+      "item": 7,
+      "material": "Default",
+      "part_number": "end_plate",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        19
+      ],
+      "count": 1,
+      "definition": "front_rod_clamp",
+      "description": "Front rod clamp",
+      "finish": "",
+      "item": 8,
+      "material": "Default",
+      "part_number": "front_rod_clamp",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        4
+      ],
+      "count": 1,
+      "definition": "front_stand",
+      "description": "Front stand",
+      "finish": "",
+      "item": 9,
+      "material": "Default",
+      "part_number": "front_stand",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        10
+      ],
+      "count": 1,
+      "definition": "front_stand_bracket",
+      "description": "Front stand bracket",
+      "finish": "",
+      "item": 10,
+      "material": "Default",
+      "part_number": "front_stand_bracket",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        58
+      ],
+      "count": 1,
+      "definition": "head_mount",
+      "description": "Head mount",
+      "finish": "",
+      "item": 11,
+      "material": "Default",
+      "part_number": "head_mount",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        70
+      ],
+      "count": 1,
+      "definition": "hex_bushing",
+      "description": "Hex bushing",
+      "finish": "",
+      "item": 12,
+      "material": "Default",
+      "part_number": "hex_bushing",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        64
+      ],
+      "count": 1,
+      "definition": "nozzle",
+      "description": "Nozzle",
+      "finish": "",
+      "item": 13,
+      "material": "Default",
+      "part_number": "nozzle",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        76
+      ],
+      "count": 1,
+      "definition": "stator_adapter",
+      "description": "Stator adapter",
+      "finish": "",
+      "item": 14,
+      "material": "Default",
+      "part_number": "stator_adapter",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        73
+      ],
+      "count": 1,
+      "definition": "stator_hub",
+      "description": "Stator hub",
+      "finish": "",
+      "item": 15,
+      "material": "Default",
+      "part_number": "stator_hub",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        16
+      ],
+      "count": 1,
+      "definition": "stator_motor_mount",
+      "description": "Stator motor mount",
+      "finish": "",
+      "item": 16,
+      "material": "Default",
+      "part_number": "stator_motor_mount",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        61
+      ],
+      "count": 1,
+      "definition": "wire_liner",
+      "description": "Wire liner",
+      "finish": "",
+      "item": 17,
+      "material": "Default",
+      "part_number": "wire_liner",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        79
+      ],
+      "count": 1,
+      "definition": "wire_roller_11",
+      "description": "Wire roller",
+      "finish": "",
+      "item": 18,
+      "material": "Default",
+      "part_number": "wire_roller_11",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        85
+      ],
+      "count": 1,
+      "definition": "wire_roller_17",
+      "description": "Wire roller",
+      "finish": "",
+      "item": 19,
+      "material": "Default",
+      "part_number": "wire_roller_17",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        82
+      ],
+      "count": 1,
+      "definition": "wire_roller_20",
+      "description": "Wire roller",
+      "finish": "",
+      "item": 20,
+      "material": "Default",
+      "part_number": "wire_roller_20",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        31
+      ],
+      "count": 1,
+      "definition": "x_carriage_plate",
+      "description": "X carriage plate",
+      "finish": "",
+      "item": 21,
+      "material": "Default",
+      "part_number": "x_carriage_plate",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        34
+      ],
+      "count": 1,
+      "definition": "x_nut_holder",
+      "description": "X nut holder",
+      "finish": "",
+      "item": 22,
+      "material": "Default",
+      "part_number": "x_nut_holder",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        37
+      ],
+      "count": 1,
+      "definition": "x_nut_spacer",
+      "description": "X nut spacer",
+      "finish": "",
+      "item": 23,
+      "material": "Default",
+      "part_number": "x_nut_spacer",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        55
+      ],
+      "count": 1,
+      "definition": "z_carriage",
+      "description": "Z carriage",
+      "finish": "",
+      "item": 24,
+      "material": "Default",
+      "part_number": "z_carriage",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        43
+      ],
+      "count": 1,
+      "definition": "z_column",
+      "description": "Z column",
+      "finish": "",
+      "item": 25,
+      "material": "Default",
+      "part_number": "z_column",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        49
+      ],
+      "count": 1,
+      "definition": "z_column_cap",
+      "description": "Z column cap",
+      "finish": "",
+      "item": 26,
+      "material": "Default",
+      "part_number": "z_column_cap",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        46
+      ],
+      "count": 1,
+      "definition": "z_column_top",
+      "description": "Z column top block",
+      "finish": "",
+      "item": 27,
+      "material": "Default",
+      "part_number": "z_column_top",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        40
+      ],
+      "count": 1,
+      "definition": "z_rod_holder_bottom",
+      "description": "Z rod holder, bottom",
+      "finish": "",
+      "item": 28,
+      "material": "Default",
+      "part_number": "z_rod_holder_bottom",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "normal",
+      "components": [
+        52
+      ],
+      "count": 1,
+      "definition": "z_rod_holder_top",
+      "description": "Z rod holder, top",
+      "finish": "",
+      "item": 29,
+      "material": "Default",
+      "part_number": "z_rod_holder_top",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "purchased",
+      "components": [
+        96
+      ],
+      "count": 1,
+      "definition": "NEMA14 stepper 34 mm",
+      "description": "X axis. 35 mm frame, 34 mm body, 5 mm shaft",
+      "finish": "",
+      "item": 30,
+      "material": "Default",
+      "part_number": "",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "purchased",
+      "components": [
+        92
+      ],
+      "count": 1,
+      "definition": "NEMA17 stepper 23 mm",
+      "description": "Z axis. 42 mm frame, 23 mm body, 5 mm shaft",
+      "finish": "",
+      "item": 31,
+      "material": "Default",
+      "part_number": "",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "purchased",
+      "components": [
+        88
+      ],
+      "count": 1,
+      "definition": "NEMA17 stepper 40 mm",
+      "description": "Stator rotation (E). 42 mm frame, 39.72 mm body, 5 mm shaft",
+      "finish": "",
+      "item": 32,
+      "material": "Default",
+      "part_number": "",
+      "properties": {},
+      "revision": ""
+    },
+    {
+      "bom_type": "purchased",
+      "components": [
+        100
+      ],
+      "count": 2,
+      "definition": "Top rod 3.175 x 122",
+      "description": "Guide rod, 1/8 in (3.175 mm) x 122 mm",
+      "finish": "",
+      "item": 33,
+      "material": "Default",
+      "part_number": "",
+      "properties": {},
+      "revision": ""
+    }
+  ],
+  "total_occurrences": 34
+}

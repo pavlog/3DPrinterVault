@@ -1,0 +1,416 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub_d",
+    "expression": "29 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub_h",
+    "expression": "16 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_w",
+    "expression": "20 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_h",
+    "expression": "8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_bore",
+    "expression": "5.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3",
+    "expression": "3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_ac",
+    "expression": "6.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_r",
+    "expression": "1.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_z",
+    "expression": "11 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hub_d",
+    "height": "hub_h",
+    "base": [
+     "0",
+     "0",
+     "0"
+    ],
+    "axis": "Z",
+    "name": "Hub",
+    "operation": "new",
+    "body_name": "stator_hub"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "boss_w",
+    "width": "boss_w",
+    "height": "boss_h",
+    "corner": [
+     "-boss_w/2",
+     "-boss_w/2",
+     "hub_h"
+    ],
+    "name": "Square boss",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "shaft_bore",
+    "height": "hub_h + boss_h + 2",
+    "base": [
+     "0",
+     "0",
+     "-1"
+    ],
+    "axis": "Z",
+    "name": "Shaft bore",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-12",
+    "name": "Groove rear sketch"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     "boss_w/2",
+     "hub_h + boss_h/2"
+    ],
+    "major": [
+     "boss_w/2",
+     "hub_h + boss_h/2 + groove_r"
+    ],
+    "minor_radius": "groove_r/2"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "25",
+    "direction": "positive",
+    "name": "Groove rear",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-12",
+    "name": "Groove front sketch"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     "-boss_w/2",
+     "hub_h + boss_h/2"
+    ],
+    "major": [
+     "-boss_w/2",
+     "hub_h + boss_h/2 + groove_r"
+    ],
+    "minor_radius": "groove_r/2"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "25",
+    "direction": "positive",
+    "name": "Groove front",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "-12",
+    "name": "Groove right sketch"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     "boss_w/2",
+     "-(hub_h + boss_h/2)"
+    ],
+    "major": [
+     "boss_w/2",
+     "-(hub_h + boss_h/2 + groove_r)"
+    ],
+    "minor_radius": "groove_r/2"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "25",
+    "direction": "positive",
+    "name": "Groove right",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "-12",
+    "name": "Groove left sketch"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     "-boss_w/2",
+     "-(hub_h + boss_h/2)"
+    ],
+    "major": [
+     "-boss_w/2",
+     "-(hub_h + boss_h/2 + groove_r)"
+    ],
+    "minor_radius": "groove_r/2"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "25",
+    "direction": "positive",
+    "name": "Groove left",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "30",
+    "base": [
+     "-15",
+     "0",
+     "screw_z"
+    ],
+    "axis": "X",
+    "name": "Set screw hole",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-8",
+    "name": "Nut slot left sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0",
+      "screw_z + 0.75 + nut_ac/2"
+     ],
+     [
+      "0 + nut_ac/2*0.8660254037844386",
+      "screw_z + 0.75 + nut_ac/4"
+     ],
+     [
+      "0 + nut_ac/2*0.8660254037844386",
+      "0 - nut_ac/4"
+     ],
+     [
+      "0",
+      "0 - nut_ac/2"
+     ],
+     [
+      "0 - nut_ac/2*0.8660254037844386",
+      "0 - nut_ac/4"
+     ],
+     [
+      "0 - nut_ac/2*0.8660254037844386",
+      "screw_z + 0.75 + nut_ac/4"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "3",
+    "direction": "positive",
+    "name": "Nut slot left",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "5",
+    "name": "Nut slot right sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0",
+      "screw_z + 0.75 + nut_ac/2"
+     ],
+     [
+      "0 + nut_ac/2*0.8660254037844386",
+      "screw_z + 0.75 + nut_ac/4"
+     ],
+     [
+      "0 + nut_ac/2*0.8660254037844386",
+      "0 - nut_ac/4"
+     ],
+     [
+      "0",
+      "0 - nut_ac/2"
+     ],
+     [
+      "0 - nut_ac/2*0.8660254037844386",
+      "0 - nut_ac/4"
+     ],
+     [
+      "0 - nut_ac/2*0.8660254037844386",
+      "screw_z + 0.75 + nut_ac/4"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "3",
+    "direction": "positive",
+    "name": "Nut slot right",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "stator_hub"
+    ],
+    "color": "#f2c53d"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "stator_hub",
+     "description": "Stator hub"
+    }
+   }
+  }
+ ]
+}

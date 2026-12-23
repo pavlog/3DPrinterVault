@@ -1,0 +1,1142 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottom",
+    "expression": "40 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottomAxis",
+    "expression": "27.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "topRodsDist",
+    "expression": "30 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottomRodsDist",
+    "expression": "35 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motorOffset",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_d",
+    "expression": "3.175 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nema17_w",
+    "expression": "42 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nema14_holes",
+    "expression": "26 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stand_x",
+    "expression": "92 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stand_t",
+    "expression": "5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_len",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3",
+    "expression": "3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bar_w",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brace_w",
+    "expression": "6 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "stand_x",
+    "name": "Top bar sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "-topRodsDist",
+     "0"
+    ],
+    "p1": [
+     "topRodsDist",
+     "0"
+    ],
+    "width": "bar_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "stand_t",
+    "direction": "negative",
+    "name": "Top bar",
+    "operation": "new",
+    "body_name": "back_stand"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "10",
+    "height": "boss_len",
+    "base": [
+     "stand_x - boss_len",
+     "-topRodsDist",
+     "0"
+    ],
+    "axis": "X",
+    "name": "Rod boss right",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "10",
+    "height": "boss_len",
+    "base": [
+     "stand_x - boss_len",
+     "topRodsDist",
+     "0"
+    ],
+    "axis": "X",
+    "name": "Rod boss left",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "stand_x",
+    "name": "Diagonal A sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "topRodsDist",
+     "0"
+    ],
+    "p1": [
+     "-bottomRodsDist",
+     "-bottom"
+    ],
+    "width": "brace_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "stand_t",
+    "direction": "negative",
+    "name": "Diagonal A",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "stand_x",
+    "name": "Diagonal B sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "-topRodsDist",
+     "0"
+    ],
+    "p1": [
+     "bottomRodsDist",
+     "-bottom"
+    ],
+    "width": "brace_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "stand_t",
+    "direction": "negative",
+    "name": "Diagonal B",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "stand_x",
+    "name": "Bottom bar sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "-bottomRodsDist",
+     "-bottom"
+    ],
+    "p1": [
+     "bottomRodsDist",
+     "-bottom"
+    ],
+    "width": "bar_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "stand_t",
+    "direction": "negative",
+    "name": "Bottom bar",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "stand_x",
+    "name": "Centre bar sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "0",
+     "-bottom/2"
+    ],
+    "p1": [
+     "0",
+     "-bottom"
+    ],
+    "width": "brace_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "stand_t",
+    "direction": "negative",
+    "name": "Centre bar",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "stand_x",
+    "name": "Motor bar right sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "-(nema17_w/2 + 4 + motorOffset)",
+     "-10"
+    ],
+    "p1": [
+     "-(nema17_w/2 + 4 + motorOffset)",
+     "-bottom"
+    ],
+    "width": "bar_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "stand_t",
+    "direction": "negative",
+    "name": "Motor bar right",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "stand_x",
+    "name": "Shoulder right sketch"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "-(nema17_w/2 + 4 + motorOffset)",
+     "-10"
+    ],
+    "start": [
+     -39.44991607532914,
+     -7.7200335698683435
+    ],
+    "end": [
+     -30.20525633846396,
+     -11.417897464614414
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "-(topRodsDist + 1)",
+     "0"
+    ],
+    "start": [
+     -27.164205070771168,
+     -1.1343179716915321
+    ],
+    "end": [
+     -34.55993286026332,
+     1.8239731441053253
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -30.20525633846396,
+      -11.417897464614414
+     ],
+     [
+      -27.164205070771168,
+      -1.1343179716915321
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -34.55993286026332,
+      1.8239731441053253
+     ],
+     [
+      -39.44991607532914,
+      -7.7200335698683435
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a1"
+    ],
+    "type": "radius",
+    "value": "5"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a2"
+    ],
+    "type": "radius",
+    "value": "4"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "stand_t",
+    "direction": "negative",
+    "name": "Shoulder right",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "stand_t",
+    "width": "10",
+    "height": "10",
+    "corner": [
+     "stand_x - stand_t",
+     "-(bottomRodsDist + 5)",
+     "-(bottom + 5)"
+    ],
+    "name": "Foot right",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "stand_x",
+    "name": "Motor bar left sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "(nema17_w/2 + 4 + motorOffset)",
+     "-10"
+    ],
+    "p1": [
+     "(nema17_w/2 + 4 + motorOffset)",
+     "-bottom"
+    ],
+    "width": "bar_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "stand_t",
+    "direction": "negative",
+    "name": "Motor bar left",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "stand_x",
+    "name": "Shoulder left sketch"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "(topRodsDist + 1)",
+     "0"
+    ],
+    "start": [
+     34.55993286026332,
+     1.8239731441053253
+    ],
+    "end": [
+     27.164205070771168,
+     -1.1343179716915321
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "(nema17_w/2 + 4 + motorOffset)",
+     "-10"
+    ],
+    "start": [
+     30.20525633846396,
+     -11.417897464614414
+    ],
+    "end": [
+     39.44991607532914,
+     -7.7200335698683435
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      27.164205070771168,
+      -1.1343179716915321
+     ],
+     [
+      30.20525633846396,
+      -11.417897464614414
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      39.44991607532914,
+      -7.7200335698683435
+     ],
+     [
+      34.55993286026332,
+      1.8239731441053253
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a1"
+    ],
+    "type": "radius",
+    "value": "4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a2"
+    ],
+    "type": "radius",
+    "value": "5"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "stand_t",
+    "direction": "negative",
+    "name": "Shoulder left",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "stand_t",
+    "width": "10",
+    "height": "10",
+    "corner": [
+     "stand_x - stand_t",
+     "bottomRodsDist - 5",
+     "-(bottom + 5)"
+    ],
+    "name": "Foot left",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "stand_x",
+    "name": "Motor plate sketch"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "-nema14_holes/2",
+     "-bottomAxis - nema14_holes/2"
+    ],
+    "start": [
+     -17.0,
+     -40.5
+    ],
+    "end": [
+     -13.0,
+     -44.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "nema14_holes/2",
+     "-bottomAxis - nema14_holes/2"
+    ],
+    "start": [
+     13.0,
+     -44.5
+    ],
+    "end": [
+     17.0,
+     -40.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "nema14_holes/2",
+     "-bottomAxis + nema14_holes/2"
+    ],
+    "start": [
+     17.0,
+     -14.5
+    ],
+    "end": [
+     13.0,
+     -10.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "-nema14_holes/2",
+     "-bottomAxis + nema14_holes/2"
+    ],
+    "start": [
+     -13.0,
+     -10.5
+    ],
+    "end": [
+     -17.0,
+     -14.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -13.0,
+      -44.5
+     ],
+     [
+      13.0,
+      -44.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      17.0,
+      -40.5
+     ],
+     [
+      17.0,
+      -14.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      13.0,
+      -10.5
+     ],
+     [
+      -13.0,
+      -10.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -17.0,
+      -14.5
+     ],
+     [
+      -17.0,
+      -40.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a4"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l4",
+    "b": "a4"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l4",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a1"
+    ],
+    "type": "radius",
+    "value": "4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a2"
+    ],
+    "type": "radius",
+    "value": "4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a3"
+    ],
+    "type": "radius",
+    "value": "4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a4"
+    ],
+    "type": "radius",
+    "value": "4"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "stand_t",
+    "direction": "negative",
+    "name": "Motor plate",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_d + 0.2",
+    "height": "boss_len + 2",
+    "base": [
+     "stand_x - boss_len - 1",
+     "-topRodsDist",
+     "0"
+    ],
+    "axis": "X",
+    "name": "Rod hole right",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "stand_t + 2",
+    "base": [
+     "stand_x - stand_t - 1",
+     "-bottomRodsDist",
+     "-bottom"
+    ],
+    "axis": "X",
+    "name": "Lower hole right",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "stand_t + 2",
+    "base": [
+     "stand_x - stand_t - 1",
+     "-(nema17_w/2 + 4 + motorOffset)",
+     "-10"
+    ],
+    "axis": "X",
+    "name": "Upper hole right",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_d + 0.2",
+    "height": "boss_len + 2",
+    "base": [
+     "stand_x - boss_len - 1",
+     "topRodsDist",
+     "0"
+    ],
+    "axis": "X",
+    "name": "Rod hole left",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "stand_t + 2",
+    "base": [
+     "stand_x - stand_t - 1",
+     "bottomRodsDist",
+     "-bottom"
+    ],
+    "axis": "X",
+    "name": "Lower hole left",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "stand_t + 2",
+    "base": [
+     "stand_x - stand_t - 1",
+     "(nema17_w/2 + 4 + motorOffset)",
+     "-10"
+    ],
+    "axis": "X",
+    "name": "Upper hole left",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "stand_x - 9",
+     "-nema14_holes/2",
+     "-bottomAxis - nema14_holes/2"
+    ],
+    "axis": "X",
+    "name": "Motor screw hole 1",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "stand_x - 9",
+     "nema14_holes/2",
+     "-bottomAxis - nema14_holes/2"
+    ],
+    "axis": "X",
+    "name": "Motor screw hole 2",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "stand_x - 9",
+     "nema14_holes/2",
+     "-bottomAxis + nema14_holes/2"
+    ],
+    "axis": "X",
+    "name": "Motor screw hole 3",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "10",
+    "base": [
+     "stand_x - 9",
+     "-nema14_holes/2",
+     "-bottomAxis + nema14_holes/2"
+    ],
+    "axis": "X",
+    "name": "Motor screw hole 4",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "22.2",
+    "height": "10",
+    "base": [
+     "stand_x - 9",
+     "0",
+     "-bottomAxis"
+    ],
+    "axis": "X",
+    "name": "Pilot hole",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "back_stand"
+    ],
+    "color": "#2e8b3d"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "back_stand",
+     "description": "Back stand"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,532 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nema17_w",
+    "expression": "42 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "carriage_x0",
+    "expression": "11 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_motor_x",
+    "expression": "carriage_x0 + nema17_w/2"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nozzle_zc",
+    "expression": "0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nozzle_t",
+    "expression": "5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_clear",
+    "expression": "3.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wire_d",
+    "expression": "2.4 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "0",
+    "name": "Body sketch"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x - 35",
+     "-(nozzle_zc + 6)"
+    ],
+    "start": [
+     -4.7,
+     -6.0
+    ],
+    "end": [
+     -3.807491785800482,
+     -7.495980285921157
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x - 23",
+     "-(nozzle_zc + 11)"
+    ],
+    "start": [
+     7.575014495646208,
+     -13.639965210449102
+    ],
+    "end": [
+     10.528038670115865,
+     -13.581685074254903
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x - 12",
+     "-(nozzle_zc + 6)"
+    ],
+    "start": [
+     20.865888579732324,
+     -7.4629548754111115
+    ],
+    "end": [
+     21.7,
+     -6.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x - 12",
+     "-(nozzle_zc - 6)"
+    ],
+    "start": [
+     21.7,
+     6.0
+    ],
+    "end": [
+     20.865888579732324,
+     7.4629548754111115
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x - 23",
+     "-(nozzle_zc - 11)"
+    ],
+    "start": [
+     10.528038670115865,
+     13.581685074254903
+    ],
+    "end": [
+     7.404672324858051,
+     13.540655350283895
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "z_motor_x - 35",
+     "-(nozzle_zc - 5)"
+    ],
+    "start": [
+     -3.9040190159137707,
+     6.439704698494208
+    ],
+    "end": [
+     -4.7,
+     5.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -3.807491785800482,
+      -7.495980285921157
+     ],
+     [
+      7.575014495646208,
+      -13.639965210449102
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      10.528038670115865,
+      -13.581685074254903
+     ],
+     [
+      20.865888579732324,
+      -7.4629548754111115
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      21.7,
+      -6.0
+     ],
+     [
+      21.7,
+      6.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      20.865888579732324,
+      7.4629548754111115
+     ],
+     [
+      10.528038670115865,
+      13.581685074254903
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      7.404672324858051,
+      13.540655350283895
+     ],
+     [
+      -3.9040190159137707,
+      6.439704698494208
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -4.7,
+      5.0
+     ],
+     [
+      -4.7,
+      -6.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l2",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a3"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a4"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l4",
+    "b": "a4"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l4",
+    "b": "a5"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l5",
+    "b": "a5"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l5",
+    "b": "a6"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l6",
+    "b": "a6"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l6",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a1"
+    ],
+    "type": "radius",
+    "value": "1.7"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a2"
+    ],
+    "type": "radius",
+    "value": "3"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a3"
+    ],
+    "type": "radius",
+    "value": "1.7"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a4"
+    ],
+    "type": "radius",
+    "value": "1.7"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a5"
+    ],
+    "type": "radius",
+    "value": "3"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a6"
+    ],
+    "type": "radius",
+    "value": "1.7"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "nozzle_t",
+    "direction": "positive",
+    "name": "Body",
+    "operation": "new",
+    "body_name": "nozzle"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "10",
+    "width": "2",
+    "height": "6",
+    "corner": [
+     "z_motor_x - 46",
+     "3",
+     "nozzle_zc - 6"
+    ],
+    "name": "Tip",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "0",
+    "name": "Notch sketch"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     "z_motor_x - 36.8",
+     "-(nozzle_zc - 10)"
+    ],
+    "major": [
+     "z_motor_x - 28.8",
+     "-(nozzle_zc - 10)"
+    ],
+    "minor_radius": "nozzle_t - 1"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "nozzle_t",
+    "direction": "positive",
+    "name": "Notch",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clear",
+    "height": "20",
+    "base": [
+     "z_motor_x - 23",
+     "-15",
+     "nozzle_zc + 6"
+    ],
+    "axis": "Y",
+    "name": "Screw hole 1",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clear",
+    "height": "20",
+    "base": [
+     "z_motor_x - 23",
+     "-15",
+     "nozzle_zc - 6"
+    ],
+    "axis": "Y",
+    "name": "Screw hole 2",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "wire_d",
+    "height": "50",
+    "base": [
+     "z_motor_x - 53",
+     "4",
+     "nozzle_zc - 3"
+    ],
+    "axis": "X",
+    "name": "Wire channel",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "nozzle"
+    ],
+    "color": "#f2c53d"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "nozzle",
+     "description": "Nozzle"
+    }
+   }
+  }
+ ]
+}

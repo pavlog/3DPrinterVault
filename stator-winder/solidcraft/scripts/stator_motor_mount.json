@@ -1,0 +1,533 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottomRodsDist",
+    "expression": "35 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nema17_holes",
+    "expression": "31 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mount_len",
+    "expression": "45 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mount_z0",
+    "expression": "-14 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mount_t",
+    "expression": "11 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "edge_w",
+    "expression": "8.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mount_pocket",
+    "expression": "42.3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3",
+    "expression": "3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_ac",
+    "expression": "6.5 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "mount_z0",
+    "name": "Plate sketch"
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "-mount_len",
+     "-(bottomRodsDist + 0.75)"
+    ],
+    "start": [
+     -49.25,
+     -35.75
+    ],
+    "end": [
+     -45.0,
+     -40.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "-mount_len",
+     "-(bottomRodsDist + 0.75) + 51"
+    ],
+    "start": [
+     -45.0,
+     19.5
+    ],
+    "end": [
+     -49.25,
+     15.25
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -45.0,
+      -40.0
+     ],
+     [
+      "0",
+      "-(bottomRodsDist + 5)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0",
+      "-(bottomRodsDist + 5)"
+     ],
+     [
+      "0",
+      "-(bottomRodsDist + 5) + 51 + edge_w"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0",
+      "-(bottomRodsDist + 5) + 51 + edge_w"
+     ],
+     [
+      -45.0,
+      19.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -49.25,
+      15.25
+     ],
+     [
+      -49.25,
+      -35.75
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l3",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l4",
+    "b": "a2"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l4",
+    "b": "a1"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a1"
+    ],
+    "type": "radius",
+    "value": "edge_w/2"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "a2"
+    ],
+    "type": "radius",
+    "value": "edge_w/2"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "mount_t",
+    "direction": "positive",
+    "name": "Plate",
+    "operation": "new",
+    "body_name": "stator_motor_mount"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-4.5",
+    "name": "Motor pocket sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "1",
+      "-(bottomRodsDist + 5) + 8.8"
+     ],
+     [
+      "1",
+      "-(bottomRodsDist + 5) + 8.8 + mount_pocket"
+     ],
+     [
+      "-mount_pocket + 2.8",
+      "-(bottomRodsDist + 5) + 8.8 + mount_pocket"
+     ],
+     [
+      "-mount_pocket",
+      "-(bottomRodsDist + 5) + 6 + mount_pocket"
+     ],
+     [
+      "-mount_pocket",
+      "-(bottomRodsDist + 5) + 6 + 2*2.8284271247461903"
+     ],
+     [
+      "-mount_pocket + 2.8284271247461903",
+      "-(bottomRodsDist + 5) + 6 + 2.8284271247461903"
+     ],
+     [
+      "-mount_pocket + 2.8",
+      "-(bottomRodsDist + 5) + 8.8"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "20",
+    "direction": "negative",
+    "name": "Motor pocket",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "30",
+    "base": [
+     "-mount_pocket/2 + nema17_holes/2",
+     "-(bottomRodsDist + 5) + 8.8 + 42.5/2 + nema17_holes/2",
+     "-24.5"
+    ],
+    "axis": "Z",
+    "name": "Motor screw hole ++",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "30",
+    "base": [
+     "-mount_pocket/2 + nema17_holes/2",
+     "-(bottomRodsDist + 5) + 8.8 + 42.5/2 - nema17_holes/2",
+     "-24.5"
+    ],
+    "axis": "Z",
+    "name": "Motor screw hole +-",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "30",
+    "base": [
+     "-mount_pocket/2 - nema17_holes/2",
+     "-(bottomRodsDist + 5) + 8.8 + 42.5/2 + nema17_holes/2",
+     "-24.5"
+    ],
+    "axis": "Z",
+    "name": "Motor screw hole -+",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "30",
+    "base": [
+     "-mount_pocket/2 - nema17_holes/2",
+     "-(bottomRodsDist + 5) + 8.8 + 42.5/2 - nema17_holes/2",
+     "-24.5"
+    ],
+    "axis": "Z",
+    "name": "Motor screw hole --",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "31",
+    "height": "30",
+    "base": [
+     "-mount_pocket/2",
+     "-(bottomRodsDist + 5) + 8.8 + 42.5/2",
+     "-24.5"
+    ],
+    "axis": "Z",
+    "name": "Shaft opening",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "35",
+    "base": [
+     "-30",
+     "-bottomRodsDist",
+     "-10"
+    ],
+    "axis": "X",
+    "name": "Stand screw hole left",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-8",
+    "name": "Nut slot left sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-bottomRodsDist",
+      "0 + nut_ac/2"
+     ],
+     [
+      "-bottomRodsDist + nut_ac/2*0.8660254037844386",
+      "0 + nut_ac/4"
+     ],
+     [
+      "-bottomRodsDist + nut_ac/2*0.8660254037844386",
+      "-10.5 - nut_ac/4"
+     ],
+     [
+      "-bottomRodsDist",
+      "-10.5 - nut_ac/2"
+     ],
+     [
+      "-bottomRodsDist - nut_ac/2*0.8660254037844386",
+      "-10.5 - nut_ac/4"
+     ],
+     [
+      "-bottomRodsDist - nut_ac/2*0.8660254037844386",
+      "0 + nut_ac/4"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "3",
+    "direction": "positive",
+    "name": "Nut slot left",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3",
+    "height": "35",
+    "base": [
+     "-30",
+     "-bottomRodsDist + 50",
+     "-10"
+    ],
+    "axis": "X",
+    "name": "Stand screw hole right",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-8",
+    "name": "Nut slot right sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-bottomRodsDist + 50",
+      "0 + nut_ac/2"
+     ],
+     [
+      "-bottomRodsDist + 50 + nut_ac/2*0.8660254037844386",
+      "0 + nut_ac/4"
+     ],
+     [
+      "-bottomRodsDist + 50 + nut_ac/2*0.8660254037844386",
+      "-10.5 - nut_ac/4"
+     ],
+     [
+      "-bottomRodsDist + 50",
+      "-10.5 - nut_ac/2"
+     ],
+     [
+      "-bottomRodsDist + 50 - nut_ac/2*0.8660254037844386",
+      "-10.5 - nut_ac/4"
+     ],
+     [
+      "-bottomRodsDist + 50 - nut_ac/2*0.8660254037844386",
+      "0 + nut_ac/4"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "3",
+    "direction": "positive",
+    "name": "Nut slot right",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "stator_motor_mount"
+    ],
+    "color": "#f28c28"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "stator_motor_mount",
+     "description": "Stator motor mount"
+    }
+   }
+  }
+ ]
+}

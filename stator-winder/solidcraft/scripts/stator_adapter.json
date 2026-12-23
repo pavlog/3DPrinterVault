@@ -1,0 +1,442 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "adapter_d",
+    "expression": "35 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "adapter_z0",
+    "expression": "16 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "adapter_h",
+    "expression": "14 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "spoke_r",
+    "expression": "20 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "spoke_w",
+    "expression": "4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tip_r",
+    "expression": "21 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tip_w",
+    "expression": "3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "socket_w",
+    "expression": "20.6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stator_holes",
+    "expression": "16 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_clear",
+    "expression": "3.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_tap",
+    "expression": "3.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_ac",
+    "expression": "6.5 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "adapter_d",
+    "height": "adapter_h",
+    "base": [
+     "0",
+     "0",
+     "adapter_z0"
+    ],
+    "axis": "Z",
+    "name": "Disc",
+    "operation": "new",
+    "body_name": "stator_adapter"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "adapter_z0 + adapter_h - 4",
+    "name": "Bar sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "-spoke_r*0.7071067811865476",
+     "-spoke_r*0.7071067811865476"
+    ],
+    "p1": [
+     "spoke_r*0.7071067811865476",
+     "spoke_r*0.7071067811865476"
+    ],
+    "width": "spoke_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "4",
+    "direction": "positive",
+    "name": "Bar",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "adapter_z0 + adapter_h - 4",
+    "name": "Tip A sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "(tip_r + 2)*0.7071067811865476",
+     "(tip_r - 2)*0.7071067811865476"
+    ],
+    "p1": [
+     "(tip_r - 2)*0.7071067811865476",
+     "(tip_r + 2)*0.7071067811865476"
+    ],
+    "width": "tip_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "4",
+    "direction": "positive",
+    "name": "Tip A",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "adapter_z0 + adapter_h - 4",
+    "name": "Tip B sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "-(tip_r + 2)*0.7071067811865476",
+     "-(tip_r - 2)*0.7071067811865476"
+    ],
+    "p1": [
+     "-(tip_r - 2)*0.7071067811865476",
+     "-(tip_r + 2)*0.7071067811865476"
+    ],
+    "width": "tip_w"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "4",
+    "direction": "positive",
+    "name": "Tip B",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Bar",
+     "Tip A",
+     "Tip B"
+    ],
+    "axis": "Z",
+    "count": 5,
+    "name": "Spokes"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "socket_w",
+    "width": "socket_w",
+    "height": "8.5",
+    "corner": [
+     "-socket_w/2",
+     "-socket_w/2",
+     "adapter_z0 - 0.5"
+    ],
+    "name": "Socket",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.5",
+    "height": "8",
+    "base": [
+     "0",
+     "0",
+     "adapter_z0 + 8"
+    ],
+    "axis": "Z",
+    "name": "Centre hole",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clear",
+    "height": "8",
+    "base": [
+     "stator_holes/2*0.7071067811865476",
+     "stator_holes/2*0.7071067811865476",
+     "adapter_z0 + 8"
+    ],
+    "axis": "Z",
+    "name": "Stator screw hole A",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3.3",
+    "height": "1.6",
+    "base": [
+     "stator_holes/2*0.7071067811865476",
+     "stator_holes/2*0.7071067811865476",
+     "adapter_z0 + 8"
+    ],
+    "axis": "Z",
+    "name": "Countersink A",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_clear",
+    "height": "8",
+    "base": [
+     "-stator_holes/2*0.7071067811865476",
+     "-stator_holes/2*0.7071067811865476",
+     "adapter_z0 + 8"
+    ],
+    "axis": "Z",
+    "name": "Stator screw hole B",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "6.2",
+    "top_diameter": "3.3",
+    "height": "1.6",
+    "base": [
+     "-stator_holes/2*0.7071067811865476",
+     "-stator_holes/2*0.7071067811865476",
+     "adapter_z0 + 8"
+    ],
+    "axis": "Z",
+    "name": "Countersink B",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_tap",
+    "height": "40",
+    "base": [
+     "0",
+     "-20",
+     "adapter_z0 + 4"
+    ],
+    "axis": "Y",
+    "name": "Cross hole Y",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "m3_tap",
+    "height": "40",
+    "base": [
+     "-20",
+     "0",
+     "adapter_z0 + 4"
+    ],
+    "axis": "X",
+    "name": "Cross hole X",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "11.8",
+    "name": "Nut slot sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0",
+      "adapter_z0 + 4.5 + nut_ac/2"
+     ],
+     [
+      "0 + nut_ac/2*0.8660254037844386",
+      "adapter_z0 + 4.5 + nut_ac/4"
+     ],
+     [
+      "0 + nut_ac/2*0.8660254037844386",
+      "adapter_z0 - 1 - nut_ac/4"
+     ],
+     [
+      "0",
+      "adapter_z0 - 1 - nut_ac/2"
+     ],
+     [
+      "0 - nut_ac/2*0.8660254037844386",
+      "adapter_z0 - 1 - nut_ac/4"
+     ],
+     [
+      "0 - nut_ac/2*0.8660254037844386",
+      "adapter_z0 + 4.5 + nut_ac/4"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "3.2",
+    "direction": "positive",
+    "name": "Nut slot",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Nut slot"
+    ],
+    "axis": "Z",
+    "count": 4,
+    "name": "Nut slots"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "stator_adapter"
+    ],
+    "color": "#f2c53d"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "stator_adapter",
+     "description": "Stator adapter"
+    }
+   }
+  }
+ ]
+}

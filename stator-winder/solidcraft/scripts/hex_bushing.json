@@ -1,0 +1,145 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_d",
+    "expression": "22 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_t",
+    "expression": "2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hex_d",
+    "expression": "18.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hex_len",
+    "expression": "30 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bore",
+    "expression": "3.3 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "flange_d",
+    "height": "flange_t",
+    "base": [
+     "0",
+     "0",
+     "0"
+    ],
+    "axis": "Z",
+    "name": "Flange",
+    "operation": "new",
+    "body_name": "hex_bushing"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "0",
+    "name": "Hexagon sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "hex_d/2",
+      "0"
+     ],
+     [
+      "hex_d/4",
+      "hex_d/2*0.8660254037844386"
+     ],
+     [
+      "-hex_d/4",
+      "hex_d/2*0.8660254037844386"
+     ],
+     [
+      "-hex_d/2",
+      "0"
+     ],
+     [
+      "-hex_d/4",
+      "-hex_d/2*0.8660254037844386"
+     ],
+     [
+      "hex_d/4",
+      "-hex_d/2*0.8660254037844386"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "hex_len",
+    "direction": "positive",
+    "name": "Hexagon",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bore",
+    "height": "hex_len + 2",
+    "base": [
+     "0",
+     "0",
+     "-1"
+    ],
+    "axis": "Z",
+    "name": "Bore",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "hex_bushing"
+    ],
+    "color": "#f2c53d"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "hex_bushing",
+     "description": "Hex bushing"
+    }
+   }
+  }
+ ]
+}

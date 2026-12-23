@@ -1,0 +1,104 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cone_d",
+    "expression": "22 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_d",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cone_h",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_len",
+    "expression": "40 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bore",
+    "expression": "3.3 mm"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "cone_d",
+    "top_diameter": "shaft_d",
+    "height": "cone_h",
+    "base": [
+     "0",
+     "0",
+     "0"
+    ],
+    "axis": "Z",
+    "name": "Cone",
+    "operation": "new",
+    "body_name": "cone_bushing"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "shaft_d",
+    "height": "shaft_len - cone_h",
+    "base": [
+     "0",
+     "0",
+     "cone_h"
+    ],
+    "axis": "Z",
+    "name": "Shaft",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bore",
+    "height": "shaft_len + 2",
+    "base": [
+     "0",
+     "0",
+     "-1"
+    ],
+    "axis": "Z",
+    "name": "Bore",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "cone_bushing"
+    ],
+    "color": "#f2c53d"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "cone_bushing",
+     "description": "Cone bushing"
+    }
+   }
+  }
+ ]
+}

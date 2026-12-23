@@ -1,0 +1,612 @@
+{
+ "commands": [
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/base_plate.sc",
+    "name": "base_plate"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/front_stand.sc",
+    "name": "front_stand"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/back_stand.sc",
+    "name": "back_stand"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/front_stand_bracket.sc",
+    "name": "front_stand_bracket"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/back_stand_bracket.sc",
+    "name": "back_stand_bracket"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/stator_motor_mount.sc",
+    "name": "stator_motor_mount"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/front_rod_clamp.sc",
+    "name": "front_rod_clamp"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/back_rod_clamp.sc",
+    "name": "back_rod_clamp"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/end_plate.sc",
+    "name": "end_plate"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/end_bar.sc",
+    "name": "end_bar"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/x_carriage_plate.sc",
+    "name": "x_carriage_plate"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/x_nut_holder.sc",
+    "name": "x_nut_holder"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/x_nut_spacer.sc",
+    "name": "x_nut_spacer"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/z_rod_holder_bottom.sc",
+    "name": "z_rod_holder_bottom"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/z_column.sc",
+    "name": "z_column"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/z_column_top.sc",
+    "name": "z_column_top"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/z_column_cap.sc",
+    "name": "z_column_cap"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/z_rod_holder_top.sc",
+    "name": "z_rod_holder_top"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/z_carriage.sc",
+    "name": "z_carriage"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/head_mount.sc",
+    "name": "head_mount"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/wire_liner.sc",
+    "name": "wire_liner"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/nozzle.sc",
+    "name": "nozzle"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/cone_bushing.sc",
+    "name": "cone_bushing",
+    "translate": [
+     -50,
+     -90,
+     -50
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/hex_bushing.sc",
+    "name": "hex_bushing",
+    "translate": [
+     -5,
+     -90,
+     -50
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/stator_hub.sc",
+    "name": "stator_hub",
+    "translate": [
+     40,
+     -90,
+     -50
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/stator_adapter.sc",
+    "name": "stator_adapter",
+    "translate": [
+     85,
+     -90,
+     -50
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/wire_roller_11.sc",
+    "name": "wire_roller_11",
+    "translate": [
+     130,
+     -90,
+     -50
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/wire_roller_20.sc",
+    "name": "wire_roller_20",
+    "translate": [
+     175,
+     -90,
+     -50
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "parts/wire_roller_17.sc",
+    "name": "wire_roller_17",
+    "translate": [
+     220,
+     -90,
+     -50
+    ]
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "NEMA17 stepper 40 mm",
+    "activate": true
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 42,
+    "width": 42,
+    "height": 39.72,
+    "corner": [
+     -42,
+     -31,
+     -45
+    ],
+    "body_name": "NEMA17 stepper 40 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5,
+    "height": 24,
+    "base": [
+     -21,
+     -10,
+     -5.28
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "NEMA17 stepper 40 mm"
+    ],
+    "color": "#8a8f98"
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "root"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "NEMA17 stepper 40 mm",
+    "bom_type": "purchased",
+    "description": "Stator rotation (E). 42 mm frame, 39.72 mm body, 5 mm shaft"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "NEMA17 stepper 23 mm",
+    "activate": true
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 42,
+    "width": 42,
+    "height": 23,
+    "corner": [
+     11,
+     -21,
+     -17
+    ],
+    "body_name": "NEMA17 stepper 23 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5,
+    "height": 24,
+    "base": [
+     32,
+     0,
+     6
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "NEMA17 stepper 23 mm"
+    ],
+    "color": "#8a8f98"
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "root"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "NEMA17 stepper 23 mm",
+    "bom_type": "purchased",
+    "description": "Z axis. 42 mm frame, 23 mm body, 5 mm shaft"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "NEMA14 stepper 34 mm",
+    "activate": true
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 34,
+    "width": 35,
+    "height": 35,
+    "corner": [
+     92,
+     -17.5,
+     -45
+    ],
+    "body_name": "NEMA14 stepper 34 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5,
+    "height": 24,
+    "base": [
+     68,
+     0,
+     -27.5
+    ],
+    "axis": "X",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "NEMA14 stepper 34 mm"
+    ],
+    "color": "#8a8f98"
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "root"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "NEMA14 stepper 34 mm",
+    "bom_type": "purchased",
+    "description": "X axis. 35 mm frame, 34 mm body, 5 mm shaft"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Top rod 3.175 x 122",
+    "activate": true
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.175,
+    "height": 122,
+    "base": [
+     -35,
+     -30,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "Top rod 3.175 x 122"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Top rod 3.175 x 122"
+    ],
+    "color": "#8a8f98"
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "root"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "Top rod 3.175 x 122",
+    "bom_type": "purchased",
+    "description": "Guide rod, 1/8 in (3.175 mm) x 122 mm"
+   }
+  },
+  {
+   "command": "occurrence.copy",
+   "params": {
+    "component": "Top rod 3.175 x 122",
+    "translate": [
+     0,
+     60,
+     0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.ground",
+   "params": {
+    "occurrence": "base_plate:1",
+    "grounded": true
+   }
+  },
+  {
+   "command": "joint.rigid_group",
+   "params": {
+    "occurrences": [
+     "base_plate:1",
+     "front_stand:1",
+     "back_stand:1",
+     "front_stand_bracket:1",
+     "back_stand_bracket:1",
+     "stator_motor_mount:1",
+     "front_rod_clamp:1",
+     "back_rod_clamp:1",
+     "end_plate:1",
+     "end_bar:1",
+     "cone_bushing:1",
+     "hex_bushing:1",
+     "stator_hub:1",
+     "stator_adapter:1",
+     "wire_roller_11:1",
+     "wire_roller_20:1",
+     "wire_roller_17:1",
+     "NEMA17 stepper 40 mm:1",
+     "NEMA14 stepper 34 mm:1",
+     "Top rod 3.175 x 122:1",
+     "Top rod 3.175 x 122:2"
+    ]
+   }
+  },
+  {
+   "command": "joint.rigid_group",
+   "params": {
+    "occurrences": [
+     "x_carriage_plate:1",
+     "x_nut_holder:1",
+     "x_nut_spacer:1",
+     "z_rod_holder_bottom:1",
+     "z_column:1",
+     "z_column_top:1",
+     "z_column_cap:1",
+     "z_rod_holder_top:1",
+     "NEMA17 stepper 23 mm:1"
+    ]
+   }
+  },
+  {
+   "command": "joint.rigid_group",
+   "params": {
+    "occurrences": [
+     "z_carriage:1",
+     "head_mount:1",
+     "wire_liner:1",
+     "nozzle:1"
+    ]
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "slider",
+    "a": "front_stand",
+    "b": "x_carriage_plate",
+    "name": "X axis",
+    "at": {
+     "occurrence": "front_stand",
+     "point": [
+      0,
+      -30,
+      0
+     ],
+     "z": [
+      1,
+      0,
+      0
+     ]
+    },
+    "limits": [
+     [
+      -1,
+      29
+     ]
+    ]
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "slider",
+    "a": "x_carriage_plate",
+    "b": "z_carriage",
+    "name": "Z axis",
+    "at": {
+     "occurrence": "x_carriage_plate",
+     "point": [
+      16,
+      0,
+      10
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    },
+    "limits": [
+     [
+      -20,
+      35
+     ]
+    ]
+   }
+  },
+  {
+   "command": "explode.create",
+   "params": {
+    "name": "Exploded"
+   }
+  },
+  {
+   "command": "joint.list",
+   "params": {
+    "exclude_rigid_groups": true
+   }
+  },
+  {
+   "command": "assembly.bom",
+   "params": {
+    "path": "bom.csv"
+   }
+  },
+  {
+   "command": "assembly.bom",
+   "params": {
+    "path": "bom.json"
+   }
+  }
+ ]
+}

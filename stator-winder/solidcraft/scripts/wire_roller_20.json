@@ -1,0 +1,98 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "roller_od",
+    "expression": "20 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "roller_groove_d",
+    "expression": "17 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "roller_w",
+    "expression": "6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "roller_bore",
+    "expression": "3.3 mm"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "roller_od",
+    "top_diameter": "roller_groove_d",
+    "height": "roller_w/2",
+    "base": [
+     "0",
+     "0",
+     "0"
+    ],
+    "axis": "Z",
+    "name": "Lower cone",
+    "operation": "new",
+    "body_name": "wire_roller_20"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "roller_groove_d",
+    "top_diameter": "roller_od",
+    "height": "roller_w/2",
+    "base": [
+     "0",
+     "0",
+     "roller_w/2"
+    ],
+    "axis": "Z",
+    "name": "Upper cone",
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "roller_bore",
+    "height": "roller_w + 2",
+    "base": [
+     "0",
+     "0",
+     "-1"
+    ],
+    "axis": "Z",
+    "name": "Bore",
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "wire_roller_20"
+    ],
+    "color": "#f2c53d"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "wire_roller_20",
+     "description": "Wire roller"
+    }
+   }
+  }
+ ]
+}
